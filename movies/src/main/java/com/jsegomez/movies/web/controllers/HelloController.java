@@ -1,4 +1,4 @@
-package com.jsegomez.movies.controllers;
+package com.jsegomez.movies.web.controllers;
 
 
 import org.springframework.web.bind.annotation.GetMapping;
