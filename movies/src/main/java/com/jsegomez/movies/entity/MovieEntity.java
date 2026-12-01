@@ -1,4 +1,4 @@
-package com.jsegomez.movies.persistence.entity;
+package com.jsegomez.movies.entity;
 
 
 import jakarta.persistence.*;
