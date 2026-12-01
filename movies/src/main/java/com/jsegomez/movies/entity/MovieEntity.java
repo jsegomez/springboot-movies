@@ -24,14 +24,16 @@ public class MovieEntity {
     @Column(nullable = false)
     private Integer duration;
 
-    @Column(nullable = false, length = 50)
-    private String genre;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "genre_id", nullable = false)
+    private GenreEntity genre;
 
     @Column(name = "release_date")
     private LocalDate releaseDate;
 
-    @Column(nullable = false, precision = 3, scale = 1)
-    private BigDecimal classification;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "content_rating_id", nullable = false)
+    private ContentRatingEntity contentRating;
 
     @Column(name = "is_available", nullable = false)
     private boolean available;
