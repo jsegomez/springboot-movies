@@ -1,8 +1,6 @@
-package com.jsegomez.movies.persistence.entity;
-
+package com.jsegomez.movies.entity;
 
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
@@ -11,10 +9,10 @@ import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "movie")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Table(name = "movie")
+@NoArgsConstructor
 public class MovieEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,15 +24,15 @@ public class MovieEntity {
     @Column(nullable = false)
     private Integer duration;
 
-    @Column(nullable = false)
+    @Column(nullable = false, length = 50)
     private String genre;
 
     @Column(name = "release_date")
     private LocalDate releaseDate;
 
-    @Column(nullable = false)
+    @Column(nullable = false, precision = 3, scale = 1)
     private BigDecimal classification;
 
     @Column(name = "is_available", nullable = false)
-    private Boolean isAvailable;
+    private boolean available;
 }
