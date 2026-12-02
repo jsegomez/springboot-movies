@@ -1,20 +1,17 @@
 package com.jsegomez.movies.entity;
 
-
 import jakarta.persistence.*;
-import lombok.AccessLevel;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
 import lombok.Setter;
 
-import java.math.BigDecimal;
 import java.time.LocalDate;
 
 @Entity
+@Table(name = "movie")
 @Getter
 @Setter
-@NoArgsConstructor(access = AccessLevel.PROTECTED)
-@Table(name = "movie")
+@NoArgsConstructor
 public class MovieEntity {
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -26,15 +23,17 @@ public class MovieEntity {
     @Column(nullable = false)
     private Integer duration;
 
-    @Column(nullable = false)
-    private String genre;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "genre_id", nullable = false)
+    private GenreEntity genre;
 
     @Column(name = "release_date")
     private LocalDate releaseDate;
 
-    @Column(nullable = false)
-    private BigDecimal classification;
+    @ManyToOne(fetch = FetchType.LAZY, optional = false)
+    @JoinColumn(name = "content_rating_id", nullable = false)
+    private ContentRatingEntity contentRating;
 
     @Column(name = "is_available", nullable = false)
-    private Boolean isAvailable;
+    private boolean available;
 }

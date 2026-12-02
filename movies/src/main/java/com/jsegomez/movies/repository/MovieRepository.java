@@ -1,7 +1,7 @@
 package com.jsegomez.movies.repository;
 
 import com.jsegomez.movies.entity.MovieEntity;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface MovieRepository extends CrudRepository<MovieEntity, Long> {
+public interface MovieRepository extends JpaRepository<MovieEntity, Long> {
 }
